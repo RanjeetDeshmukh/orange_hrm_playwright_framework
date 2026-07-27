@@ -6,6 +6,7 @@ from orange_hrm_playwright_framework.pages.dashboard_page import DashboardPage
 from orange_hrm_playwright_framework.pages.pim_page import PimPage
 from orange_hrm_playwright_framework.pages.view_personal_details_page import ViewPersonalDetails
 from orange_hrm_playwright_framework.pages.view_employee_list_page import ViewEmployeeList
+from orange_hrm_playwright_framework.pages.view_directory_page import ViewDirectory
 from orange_hrm_playwright_framework.utils.logger import logger
 from orange_hrm_playwright_framework.utils.screenshots import take_screenshot
 
@@ -38,6 +39,10 @@ def view_personal_details_page(page:Page):
 @pytest.fixture
 def view_employee_list(page:Page):
     return ViewEmployeeList(page)
+
+@pytest.fixture
+def view_directory_page(page: Page):
+    return ViewDirectory(page)
 
 #Implementing screenshot taking functionality on test failure using hooks
 

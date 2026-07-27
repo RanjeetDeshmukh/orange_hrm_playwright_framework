@@ -22,14 +22,17 @@ class LoginPage:
     def enter_username(self,username):
         logger.info("Entering Username")
         self.username_input.fill(username)
+
     #creating a method to enter password in password field
     def enter_password(self,password):
         logger.info("Entering Password")
         self.password_input.fill(password)
+
     #creating a method to click on login button
     def click_login_btn(self):
         logger.info("Clicking Login Button")
         self.login_button.click()
+
     #creating a method to click on forgot password link
     def click_forgot_pass_lnk(self):
         logger.info("Clicking Forgot Password Link")
