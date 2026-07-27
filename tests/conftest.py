@@ -6,8 +6,8 @@ from orange_hrm_playwright_framework.pages.dashboard_page import DashboardPage
 from orange_hrm_playwright_framework.pages.pim_page import PimPage
 from orange_hrm_playwright_framework.pages.view_personal_details_page import ViewPersonalDetails
 from orange_hrm_playwright_framework.pages.view_employee_list_page import ViewEmployeeList
-from pathlib import Path
 from orange_hrm_playwright_framework.utils.logger import logger
+from orange_hrm_playwright_framework.utils.screenshots import take_screenshot
 
 #creating a fixture to get the obj of LoginPage class which we will pass to test functions. By doing this we
 #cont-avoided writing this step in each test case
@@ -48,19 +48,16 @@ def pytest_runtest_makereport(item,call):
 
     if report.when == "call":
         if report.passed:
-            logger.info("RESULT PASSED")
+            logger.info("TEST:PASSED")
         logger.info("="*60)
 
     if report.when == "call" and report.failed:
-        logger.info("RESULT: FAIL")
+        logger.info("TEST: FAIL")
         page = item.funcargs.get("page")
         if page:
-            #creating folder screenshot
-            PROJECT_ROOT = Path(__file__).parent.parent
-            SCREENSHOT_DIR = PROJECT_ROOT/"screenshots"
-            SCREENSHOT_DIR.mkdir(exist_ok=True)
-            page.screenshot(path=f"{SCREENSHOT_DIR}/{item.name}_failure.png",full_page=True)
-            logger.info(f"Screenshot saved at: {SCREENSHOT_DIR}")
+            #Moved screenshot directory creation, screenshot taking into utils/screeenshot.py module
+            screenshot_path = take_screenshot(page,item.name)
+            logger.info(f"Screenshot saved at: {screenshot_path}")
 
 #for implementation of loggers
 @pytest.hookimpl(tryfirst=True)
