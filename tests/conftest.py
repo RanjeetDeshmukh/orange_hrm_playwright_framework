@@ -70,3 +70,4 @@ def pytest_runtest_setup(item):
     logger.info("="*60)
     logger.info(f"Start Test: {item.name}")
     logger.info("="*60)
+

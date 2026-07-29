@@ -3,3 +3,5 @@ __pychache__/
 screenshots/
 logs/
 allure-results/
+.idea/
+.venv/
